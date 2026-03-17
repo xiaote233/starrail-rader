@@ -16,17 +16,17 @@ from starrail_radar.reporting.daily_report import topic_title
 from starrail_radar.workflow_runner import run_full_workflow_from_request
 
 
-PRIMARY_COLOR = "#1F365C"
-ACCENT_COLOR = "#C4512D"
-POSITIVE_COLOR = "#4F7A57"
-PANEL_BG = "#FFFDF9"
-TEXT_MUTED = "#6E665E"
-BORDER_COLOR = "rgba(31, 54, 92, 0.12)"
+PRIMARY_COLOR = "#C8A96E"       # 星穹金
+ACCENT_COLOR = "#7B9FD4"        # 星光蓝
+POSITIVE_COLOR = "#6EC8A9"      # 翠星绿
+PANEL_BG = "rgba(10, 14, 35, 0.85)"
+TEXT_MUTED = "#8A9BB8"
+BORDER_COLOR = "rgba(200, 169, 110, 0.20)"
 RISK_STYLES = {
-    "critical": ("#F7D7CF", "#9E3115"),
-    "high": ("#FBE5D0", "#A64C0F"),
-    "medium": ("#F3E7C9", "#8A6A16"),
-    "low": ("#E7F2EA", "#2D6A3F"),
+    "critical": ("rgba(220, 60, 60, 0.18)", "#FF7B7B"),
+    "high": ("rgba(220, 130, 40, 0.18)", "#FFB347"),
+    "medium": ("rgba(200, 169, 110, 0.18)", "#C8A96E"),
+    "low": ("rgba(110, 200, 169, 0.18)", "#6EC8A9"),
 }
 
 
@@ -36,194 +36,299 @@ def _inject_styles() -> None:
     st.markdown(
         """
         <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
         .stApp {
             background:
-                radial-gradient(circle at top left, rgba(196, 81, 45, 0.14), transparent 34%),
-                radial-gradient(circle at top right, rgba(31, 54, 92, 0.12), transparent 28%),
-                linear-gradient(180deg, #f6efe6 0%, #faf7f1 28%, #ffffff 100%);
-            color: #1b1b1b;
+                radial-gradient(ellipse at 20% 0%, rgba(123, 159, 212, 0.18) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 10%, rgba(200, 169, 110, 0.12) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 100%, rgba(110, 200, 169, 0.08) 0%, transparent 50%),
+                linear-gradient(180deg, #05081a 0%, #080d22 40%, #0a0f28 100%);
+            color: #d4dff0;
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        /* 星点背景 */
+        .stApp::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+                radial-gradient(1px 1px at 35% 8%, rgba(255,255,255,0.4) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 55% 35%, rgba(200,169,110,0.7) 0%, transparent 100%),
+                radial-gradient(1px 1px at 72% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 88% 28%, rgba(255,255,255,0.3) 0%, transparent 100%),
+                radial-gradient(1px 1px at 8% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 25% 70%, rgba(123,159,212,0.6) 0%, transparent 100%),
+                radial-gradient(1px 1px at 45% 62%, rgba(255,255,255,0.3) 0%, transparent 100%),
+                radial-gradient(1px 1px at 65% 80%, rgba(255,255,255,0.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 92% 65%, rgba(200,169,110,0.5) 0%, transparent 100%);
+            pointer-events: none;
+            z-index: 0;
         }
         .block-container {
             max-width: 1320px;
             padding-top: 1.6rem;
             padding-bottom: 3rem;
+            position: relative;
+            z-index: 1;
         }
         [data-testid="stSidebar"] {
-            background: rgba(255, 250, 242, 0.96);
-            border-right: 1px solid rgba(31, 54, 92, 0.08);
+            background: linear-gradient(180deg, rgba(8, 13, 34, 0.97) 0%, rgba(10, 15, 40, 0.97) 100%);
+            border-right: 1px solid rgba(200, 169, 110, 0.15);
         }
+        [data-testid="stSidebar"] .stMarkdown h2,
+        [data-testid="stSidebar"] .stMarkdown p {
+            color: #c8a96e !important;
+        }
+        /* Hero 区域 */
         .hero-shell {
-            background: linear-gradient(135deg, #1f365c 0%, #2f4b79 48%, #a75435 100%);
-            border-radius: 26px;
-            padding: 1.6rem 1.8rem;
+            background:
+                linear-gradient(135deg, rgba(8,13,34,0.95) 0%, rgba(15,22,55,0.92) 50%, rgba(20,15,45,0.95) 100%);
+            border-radius: 20px;
+            padding: 2rem 2.2rem;
             color: white;
-            box-shadow: 0 26px 50px rgba(31, 54, 92, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            margin-bottom: 1rem;
+            box-shadow:
+                0 0 0 1px rgba(200, 169, 110, 0.25),
+                0 0 40px rgba(200, 169, 110, 0.08),
+                0 30px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(200, 169, 110, 0.20);
+            margin-bottom: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        /* 英雄区装饰线 */
+        .hero-shell::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c8a96e, #7b9fd4, transparent);
+        }
+        .hero-shell::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(200,169,110,0.3), transparent);
         }
         .hero-kicker {
-            font-size: 0.82rem;
-            letter-spacing: 0.14em;
+            font-size: 0.78rem;
+            letter-spacing: 0.22em;
             text-transform: uppercase;
-            opacity: 0.72;
-            margin-bottom: 0.5rem;
+            color: #c8a96e;
+            margin-bottom: 0.6rem;
+            opacity: 0.9;
         }
         .hero-title {
-            font-size: 2rem;
+            font-size: 2.1rem;
             font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 0.55rem;
+            line-height: 1.15;
+            margin-bottom: 0.65rem;
+            background: linear-gradient(135deg, #ffffff 0%, #c8a96e 60%, #7b9fd4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         .hero-summary {
-            font-size: 0.98rem;
-            line-height: 1.65;
+            font-size: 0.96rem;
+            line-height: 1.7;
             max-width: 980px;
-            color: rgba(255, 255, 255, 0.92);
+            color: rgba(212, 223, 240, 0.85);
         }
         .hero-pills {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.55rem;
-            margin-top: 1rem;
+            gap: 0.5rem;
+            margin-top: 1.1rem;
         }
         .scope-pill {
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            padding: 0.42rem 0.78rem;
+            padding: 0.38rem 0.82rem;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            font-size: 0.84rem;
+            background: rgba(200, 169, 110, 0.10);
+            border: 1px solid rgba(200, 169, 110, 0.28);
+            font-size: 0.82rem;
+            color: #c8a96e;
+            letter-spacing: 0.02em;
         }
+        /* 指标卡 */
         .metric-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 0.85rem;
-            margin: 0.95rem 0 1.25rem 0;
+            gap: 0.9rem;
+            margin: 1rem 0 1.3rem 0;
         }
         .metric-card {
-            background: rgba(255, 253, 249, 0.92);
-            border: 1px solid rgba(31, 54, 92, 0.10);
-            border-radius: 22px;
-            padding: 1rem 1.05rem 0.95rem 1.05rem;
-            box-shadow: 0 14px 32px rgba(31, 54, 92, 0.08);
+            background: rgba(15, 22, 55, 0.7);
+            border: 1px solid rgba(200, 169, 110, 0.18);
+            border-radius: 16px;
+            padding: 1.1rem 1.15rem 1rem 1.15rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(200,169,110,0.08);
+            backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+        }
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(200,169,110,0.4), transparent);
         }
         .metric-label {
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #6e665e;
-            margin-bottom: 0.4rem;
+            letter-spacing: 0.12em;
+            color: #8a9bb8;
+            margin-bottom: 0.45rem;
         }
         .metric-value {
-            font-size: 1.8rem;
+            font-size: 1.9rem;
             font-weight: 700;
-            color: #1f365c;
+            color: #c8a96e;
             line-height: 1.05;
+            text-shadow: 0 0 20px rgba(200, 169, 110, 0.4);
         }
         .metric-caption {
-            font-size: 0.88rem;
-            color: #6e665e;
-            margin-top: 0.35rem;
-            line-height: 1.45;
+            font-size: 0.85rem;
+            color: #8a9bb8;
+            margin-top: 0.38rem;
+            line-height: 1.5;
         }
+        /* 区块标题 */
         .section-heading {
-            font-size: 1.02rem;
+            font-size: 0.88rem;
             font-weight: 700;
-            color: #1f365c;
-            margin: 0.25rem 0 0.75rem 0;
+            color: #c8a96e;
+            margin: 0.3rem 0 0.8rem 0;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
+        .section-heading::before {
+            content: '';
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background: linear-gradient(180deg, #c8a96e, #7b9fd4);
+            border-radius: 2px;
+        }
+        /* 通用信息卡 */
         .info-card {
-            background: rgba(255, 253, 249, 0.94);
-            border: 1px solid rgba(31, 54, 92, 0.10);
-            border-radius: 22px;
-            padding: 1rem 1.05rem;
-            box-shadow: 0 14px 30px rgba(31, 54, 92, 0.07);
+            background: rgba(15, 22, 55, 0.65);
+            border: 1px solid rgba(200, 169, 110, 0.15);
+            border-radius: 16px;
+            padding: 1rem 1.1rem;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
             margin-bottom: 0.85rem;
+            backdrop-filter: blur(10px);
         }
+        /* 时间线卡 */
         .timeline-card {
-            background: rgba(255, 253, 249, 0.94);
-            border: 1px solid rgba(31, 54, 92, 0.10);
-            border-left: 4px solid #c4512d;
-            border-radius: 18px;
-            padding: 0.85rem 0.95rem;
-            box-shadow: 0 10px 24px rgba(31, 54, 92, 0.06);
-            margin-bottom: 0.7rem;
+            background: rgba(15, 22, 55, 0.65);
+            border: 1px solid rgba(200, 169, 110, 0.12);
+            border-left: 3px solid #c8a96e;
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            margin-bottom: 0.65rem;
+            backdrop-filter: blur(8px);
         }
         .timeline-date {
-            font-size: 0.82rem;
-            color: #c4512d;
+            font-size: 0.8rem;
+            color: #c8a96e;
             font-weight: 700;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.28rem;
+            letter-spacing: 0.06em;
         }
         .timeline-title {
-            font-size: 1rem;
+            font-size: 0.96rem;
             font-weight: 700;
-            color: #1f365c;
-            margin-bottom: 0.2rem;
+            color: #d4dff0;
+            margin-bottom: 0.22rem;
         }
         .timeline-note {
-            font-size: 0.88rem;
-            color: #6e665e;
-            line-height: 1.45;
+            font-size: 0.85rem;
+            color: #8a9bb8;
+            line-height: 1.5;
         }
+        /* 议题卡 */
         .topic-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.8rem;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 0.6rem;
         }
         .topic-card {
-            background: rgba(255, 253, 249, 0.94);
-            border: 1px solid rgba(31, 54, 92, 0.10);
-            border-radius: 18px;
-            padding: 0.95rem 1rem;
-            box-shadow: 0 12px 26px rgba(31, 54, 92, 0.06);
-            min-height: 120px;
+            background: rgba(15, 22, 55, 0.65);
+            border: 1px solid rgba(200, 169, 110, 0.12);
+            border-radius: 14px;
+            padding: 0.75rem 1rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
         }
         .topic-rank {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 1.65rem;
-            height: 1.65rem;
+            width: 1.6rem;
+            height: 1.6rem;
+            flex-shrink: 0;
             border-radius: 999px;
-            background: rgba(196, 81, 45, 0.12);
-            color: #9e3115;
-            font-size: 0.82rem;
+            background: rgba(200, 169, 110, 0.15);
+            border: 1px solid rgba(200, 169, 110, 0.3);
+            color: #c8a96e;
+            font-size: 0.8rem;
             font-weight: 700;
-            margin-bottom: 0.5rem;
+        }
+        .topic-body {
+            flex: 1;
+            min-width: 0;
         }
         .topic-name {
-            font-size: 1rem;
+            font-size: 0.92rem;
             font-weight: 700;
-            color: #1f365c;
-            margin-bottom: 0.28rem;
+            color: #d4dff0;
+            margin-bottom: 0.35rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        .topic-meta {
-            font-size: 0.9rem;
-            color: #6e665e;
-            margin-bottom: 0.5rem;
+        .topic-count {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #c8a96e;
+            flex-shrink: 0;
         }
         .topic-bar {
             width: 100%;
-            height: 0.48rem;
+            height: 0.4rem;
             border-radius: 999px;
-            background: rgba(31, 54, 92, 0.08);
+            background: rgba(255, 255, 255, 0.06);
             overflow: hidden;
         }
         .topic-fill {
             height: 100%;
             border-radius: 999px;
-            background: linear-gradient(90deg, #1f365c 0%, #c4512d 100%);
+            background: linear-gradient(90deg, #7b9fd4 0%, #c8a96e 100%);
+            box-shadow: 0 0 8px rgba(200, 169, 110, 0.4);
         }
+        /* 样本卡 */
         .sample-card {
-            background: rgba(255, 253, 249, 0.96);
-            border: 1px solid rgba(31, 54, 92, 0.10);
-            border-radius: 18px;
-            padding: 0.95rem 1rem;
-            box-shadow: 0 12px 26px rgba(31, 54, 92, 0.06);
+            background: rgba(15, 22, 55, 0.65);
+            border: 1px solid rgba(200, 169, 110, 0.12);
+            border-radius: 14px;
+            padding: 1rem 1.05rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
             margin-bottom: 0.75rem;
+            backdrop-filter: blur(8px);
         }
         .sample-topline {
             display: flex;
@@ -235,52 +340,113 @@ def _inject_styles() -> None:
         .sample-chip {
             display: inline-flex;
             align-items: center;
-            padding: 0.2rem 0.55rem;
+            padding: 0.22rem 0.6rem;
             border-radius: 999px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
+            border: 1px solid currentColor;
         }
         .sample-meta {
-            font-size: 0.82rem;
-            color: #6e665e;
+            font-size: 0.8rem;
+            color: #8a9bb8;
         }
         .sample-title {
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 700;
-            color: #1f365c;
+            color: #c8a96e;
             margin-bottom: 0.32rem;
         }
         .sample-content {
-            font-size: 0.92rem;
-            line-height: 1.58;
-            color: #2e2a27;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: #b8c8e0;
         }
         .sample-footer {
-            font-size: 0.82rem;
-            color: #6e665e;
-            margin-top: 0.48rem;
+            font-size: 0.8rem;
+            color: #8a9bb8;
+            margin-top: 0.5rem;
         }
+        /* AI 助手区 */
         .assistant-note {
-            background: rgba(255, 253, 249, 0.9);
-            border: 1px solid rgba(31, 54, 92, 0.10);
-            border-radius: 22px;
-            padding: 1rem 1.05rem;
-            line-height: 1.65;
-            color: #534b44;
-            box-shadow: 0 14px 30px rgba(31, 54, 92, 0.07);
+            background: rgba(15, 22, 55, 0.7);
+            border: 1px solid rgba(123, 159, 212, 0.20);
+            border-radius: 16px;
+            padding: 1rem 1.1rem;
+            line-height: 1.7;
+            color: #b8c8e0;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
         }
+        /* 图表容器 */
         div[data-testid="stPlotlyChart"],
         div[data-testid="stDataFrame"] {
-            background: rgba(255, 253, 249, 0.92);
-            border: 1px solid rgba(31, 54, 92, 0.10);
-            border-radius: 24px;
-            padding: 0.2rem 0.35rem 0.2rem 0.35rem;
-            box-shadow: 0 16px 32px rgba(31, 54, 92, 0.07);
+            background: rgba(15, 22, 55, 0.65);
+            border: 1px solid rgba(200, 169, 110, 0.15);
+            border-radius: 18px;
+            padding: 0.2rem 0.35rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(10px);
         }
         div[data-testid="stExpander"] {
-            border-radius: 18px;
-            border: 1px solid rgba(31, 54, 92, 0.10);
+            border-radius: 14px;
+            border: 1px solid rgba(200, 169, 110, 0.15);
+            background: rgba(15, 22, 55, 0.6);
             overflow: hidden;
+        }
+        /* 隐藏 Streamlit 默认顶部工具栏和页脚 */
+        #MainMenu, header[data-testid="stHeader"], footer { display: none !important; }
+        .stDeployButton { display: none !important; }
+        /* 侧边栏标题和标签美化 */
+        [data-testid="stSidebar"] label,
+        [data-testid="stSidebar"] .stMarkdown p {
+            color: #8a9bb8 !important;
+            font-size: 0.8rem !important;
+            letter-spacing: 0.06em !important;
+            text-transform: uppercase !important;
+        }
+        [data-testid="stSidebar"] .stSelectbox > label,
+        [data-testid="stSidebar"] .stMultiSelect > label,
+        [data-testid="stSidebar"] .stDateInput > label {
+            color: #c8a96e !important;
+            font-size: 0.75rem !important;
+            letter-spacing: 0.1em !important;
+            text-transform: uppercase !important;
+            margin-bottom: 0.3rem !important;
+        }
+        /* 侧边栏分隔线 */
+        [data-testid="stSidebar"] hr {
+            border-color: rgba(200, 169, 110, 0.15) !important;
+        }
+        /* Streamlit 原生组件深色适配 */
+        .stTextArea textarea {
+            background: rgba(15, 22, 55, 0.8) !important;
+            border: 1px solid rgba(200, 169, 110, 0.25) !important;
+            color: #d4dff0 !important;
+            border-radius: 12px !important;
+        }
+        .stSelectbox > div > div,
+        .stMultiSelect > div > div {
+            background: rgba(15, 22, 55, 0.8) !important;
+            border: 1px solid rgba(200, 169, 110, 0.20) !important;
+            color: #d4dff0 !important;
+        }
+        .stButton > button[kind="primary"] {
+            background: linear-gradient(135deg, #c8a96e, #a8894e) !important;
+            border: none !important;
+            color: #05081a !important;
+            font-weight: 700 !important;
+            border-radius: 10px !important;
+            box-shadow: 0 4px 16px rgba(200, 169, 110, 0.35) !important;
+        }
+        .stButton > button[kind="primary"]:hover {
+            box-shadow: 0 6px 24px rgba(200, 169, 110, 0.55) !important;
+            transform: translateY(-1px);
+        }
+        .stButton > button:not([kind="primary"]) {
+            background: rgba(15, 22, 55, 0.8) !important;
+            border: 1px solid rgba(200, 169, 110, 0.25) !important;
+            color: #c8a96e !important;
+            border-radius: 10px !important;
         }
         @media (max-width: 1080px) {
             .metric-grid,
@@ -429,7 +595,7 @@ def _add_event_markers(fig, event_nodes) -> None:
             y1=1,
             xref="x",
             yref="paper",
-            line=dict(color=ACCENT_COLOR, width=1.2, dash="dot"),
+            line=dict(color="#C8A96E", width=1.2, dash="dot"),
         )
         fig.add_annotation(
             x=event_date,
@@ -441,9 +607,9 @@ def _add_event_markers(fig, event_nodes) -> None:
             xanchor="left",
             yanchor="bottom",
             yshift=10 + offset_index * 16,
-            font=dict(color=ACCENT_COLOR, size=11),
-            bgcolor="rgba(255, 253, 249, 0.92)",
-            bordercolor="rgba(196, 81, 45, 0.22)",
+            font=dict(color="#C8A96E", size=11),
+            bgcolor="rgba(8, 13, 34, 0.88)",
+            bordercolor="rgba(200, 169, 110, 0.35)",
             borderpad=3,
         )
 
@@ -464,7 +630,9 @@ def _render_trend_chart(records_df, event_nodes) -> None:
             x=trend_df["metric_date"],
             y=trend_df["comment_count"],
             name="入库样本",
-            marker_color="rgba(196, 81, 45, 0.30)",
+            marker_color="rgba(123, 159, 212, 0.35)",
+            marker_line_color="rgba(123, 159, 212, 0.6)",
+            marker_line_width=1,
             hovertemplate="%{x}<br>入库样本：%{y}<extra></extra>",
         ),
         secondary_y=False,
@@ -475,8 +643,8 @@ def _render_trend_chart(records_df, event_nodes) -> None:
             y=trend_df["avg_risk"],
             name="平均风险",
             mode="lines+markers",
-            line=dict(color=PRIMARY_COLOR, width=3),
-            marker=dict(size=8, color=PRIMARY_COLOR),
+            line=dict(color="#C8A96E", width=2.5),
+            marker=dict(size=7, color="#C8A96E", line=dict(color="#05081a", width=1.5)),
             hovertemplate="%{x}<br>平均风险：%{y}<extra></extra>",
         ),
         secondary_y=True,
@@ -487,24 +655,28 @@ def _render_trend_chart(records_df, event_nodes) -> None:
             y=trend_df["high_risk_count"],
             name="高风险样本",
             mode="lines+markers",
-            line=dict(color=ACCENT_COLOR, width=2.5, dash="dot"),
-            marker=dict(size=7, color=ACCENT_COLOR),
+            line=dict(color="#FF7B7B", width=2, dash="dot"),
+            marker=dict(size=6, color="#FF7B7B"),
             hovertemplate="%{x}<br>高风险样本：%{y}<extra></extra>",
         ),
         secondary_y=False,
     )
     _add_event_markers(fig, event_nodes)
     fig.update_layout(
-        title="讨论量与风险走势",
+        title=dict(text="讨论量与风险走势", font=dict(color="#c8a96e", size=14)),
         margin=dict(l=14, r=14, t=52, b=10),
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(255,255,255,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
         hovermode="x unified",
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        legend=dict(
+            orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1,
+            font=dict(color="#8a9bb8"), bgcolor="rgba(0,0,0,0)",
+        ),
+        font=dict(color="#8a9bb8"),
     )
-    fig.update_xaxes(title="日期", showgrid=False)
-    fig.update_yaxes(title="评论量 / 高风险样本", secondary_y=False, showgrid=True, gridcolor="rgba(31,54,92,0.08)")
-    fig.update_yaxes(title="平均风险", secondary_y=True, showgrid=False, rangemode="tozero")
+    fig.update_xaxes(title="日期", showgrid=False, color="#8a9bb8", linecolor="rgba(200,169,110,0.15)")
+    fig.update_yaxes(title="评论量 / 高风险样本", secondary_y=False, showgrid=True, gridcolor="rgba(200,169,110,0.08)", color="#8a9bb8")
+    fig.update_yaxes(title="平均风险", secondary_y=True, showgrid=False, rangemode="tozero", color="#8a9bb8")
     st.plotly_chart(fig, use_container_width=True)
 
 
@@ -529,15 +701,16 @@ def _render_platform_chart(records_df) -> None:
         values="count",
         hole=0.62,
         color="platform",
-        color_discrete_sequence=[PRIMARY_COLOR, ACCENT_COLOR, POSITIVE_COLOR, "#C8A977"],
+        color_discrete_sequence=["#C8A96E", "#7B9FD4", "#6EC8A9", "#9B7FD4"],
     )
-    fig.update_traces(textposition="inside", textinfo="percent+label")
+    fig.update_traces(textposition="inside", textinfo="percent+label", textfont=dict(color="#d4dff0"))
     fig.update_layout(
-        title="平台来源分布",
+        title=dict(text="平台来源分布", font=dict(color="#c8a96e", size=14)),
         margin=dict(l=0, r=0, t=42, b=0),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         showlegend=False,
+        font=dict(color="#8a9bb8"),
     )
     st.plotly_chart(fig, use_container_width=True)
 
@@ -589,9 +762,11 @@ def _render_topic_cards(records_df) -> None:
             (
                 f'<div class="topic-card">'
                 f'<div class="topic-rank">{rank}</div>'
+                f'<div class="topic-body">'
                 f'<div class="topic-name">{_safe_text(topic_title(topic))}</div>'
-                f'<div class="topic-meta">{count} 条评论 · 占比 {share}%</div>'
                 f'<div class="topic-bar"><div class="topic-fill" style="width: {width}%"></div></div>'
+                f'</div>'
+                f'<div class="topic-count">{count}</div>'
                 f"</div>"
             )
         )
@@ -711,8 +886,15 @@ def main() -> None:
     default_campaign = campaign_names[0] if campaign_names else "全部数据"
 
     with st.sidebar:
-        st.markdown("## Starrail Radar")
-        st.caption("把默认调试面板改成更适合运营复盘和作品展示的看板视角。")
+        st.markdown(
+            """
+            <div style="padding: 1rem 0 1.2rem 0; border-bottom: 1px solid rgba(200,169,110,0.15); margin-bottom: 1rem;">
+                <div style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:#8a9bb8; margin-bottom:0.4rem;">Starrail Radar</div>
+                <div style="font-size:1.25rem; font-weight:700; background:linear-gradient(90deg,#c8a96e,#7b9fd4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">舆情监测看板</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         selected_campaign = st.selectbox(
             "案例范围",
             campaign_options,
@@ -750,9 +932,17 @@ def main() -> None:
             min_value=min_date,
             max_value=max_date,
         )
-        st.caption(
-            f"当前数据库共 {overview['raw_post_count']} 条原始评论，"
-            f"{overview['analysis_result_count']} 条分析结果。"
+        st.markdown(
+            f"""
+            <div style="margin-top:1.5rem; padding:0.85rem; border-radius:12px; background:rgba(200,169,110,0.06); border:1px solid rgba(200,169,110,0.12);">
+                <div style="font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:#8a9bb8; margin-bottom:0.5rem;">数据库状态</div>
+                <div style="font-size:1.1rem; font-weight:700; color:#c8a96e;">{overview['raw_post_count']}</div>
+                <div style="font-size:0.75rem; color:#8a9bb8; margin-bottom:0.4rem;">原始评论</div>
+                <div style="font-size:1.1rem; font-weight:700; color:#7b9fd4;">{overview['analysis_result_count']}</div>
+                <div style="font-size:0.75rem; color:#8a9bb8;">分析结果</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
     start_date, end_date = _normalize_date_input(date_value, min_date, max_date)
@@ -795,25 +985,31 @@ def main() -> None:
 
     _render_metric_cards(filtered_df)
 
-    main_col, side_col = st.columns([1.8, 1.0], gap="large")
-    with main_col:
-        st.markdown("<div class='section-heading'>主趋势图</div>", unsafe_allow_html=True)
-        _render_trend_chart(filtered_df, campaign_events)
+    # Row 2: 趋势图全宽
+    st.markdown("<div class='section-heading'>讨论趋势</div>", unsafe_allow_html=True)
+    _render_trend_chart(filtered_df, campaign_events)
+
+    # Row 3: 热点议题 | 宣传节点
+    col_topic, col_timeline = st.columns([1, 1], gap="large")
+    with col_topic:
         st.markdown("<div class='section-heading'>热点议题</div>", unsafe_allow_html=True)
         _render_topic_cards(filtered_df)
-
-    with side_col:
+    with col_timeline:
         st.markdown("<div class='section-heading'>宣传节点</div>", unsafe_allow_html=True)
         _render_event_timeline(campaign_events, confirmed_facts)
+
+    # Row 4: 平台分布（独立一行，给饼图足够空间）
+    _, col_pie, _ = st.columns([1, 2, 1], gap="large")
+    with col_pie:
         st.markdown("<div class='section-heading'>平台来源</div>", unsafe_allow_html=True)
         _render_platform_chart(filtered_df)
 
-    bottom_left, bottom_right = st.columns([1, 1], gap="large")
-    with bottom_left:
+    # Row 4: 高风险样本 | 正向亮点
+    col_risk, col_pos = st.columns([3, 2], gap="large")
+    with col_risk:
         st.markdown("<div class='section-heading'>高风险样本</div>", unsafe_allow_html=True)
         _render_sample_cards(filtered_df, positive=False)
-
-    with bottom_right:
+    with col_pos:
         st.markdown("<div class='section-heading'>正向亮点</div>", unsafe_allow_html=True)
         _render_sample_cards(filtered_df, positive=True)
 

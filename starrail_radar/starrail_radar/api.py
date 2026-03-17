@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from starrail_radar.assistant.workflow import run_analysis_assistant
@@ -12,6 +15,7 @@ from starrail_radar.collectors.miyoushe import collect_posts_by_keyword
 from starrail_radar.config import ensure_directories, get_config
 from starrail_radar.db import (
     clear_all_data,
+    load_analysis_records,
     load_fact_candidates,
     load_facts,
     load_fact_sources,
@@ -23,11 +27,25 @@ from starrail_radar.db import (
 )
 from starrail_radar.event_date_resolver import resolve_event_dates_for_job
 from starrail_radar.knowledge_base import find_entity_by_request, load_knowledge_base
+from starrail_radar.planner import plan_collection_job_from_request
 from starrail_radar.pipeline import process_current_database
 from starrail_radar.workflow_runner import run_full_workflow_from_request
 
 
 app = FastAPI(title="Starrail Radar API", version="0.1.0")
+
+
+def _frontend_dist_dir() -> Path:
+    return get_config().project_root / "frontend" / "dist"
+
+
+def _frontend_index_file() -> Path:
+    return _frontend_dist_dir() / "index.html"
+
+
+assets_dir = _frontend_dist_dir() / "assets"
+if assets_dir.exists():
+    app.mount("/assets", StaticFiles(directory=assets_dir), name="frontend-assets")
 
 
 class BilibiliCollectRequest(BaseModel):
@@ -172,6 +190,30 @@ def get_facts(
     for item in facts:
         enriched.append({**item, "sources": load_fact_sources(item["id"], config.db_path)})
     return {"facts": enriched}
+
+
+@app.get("/records")
+def get_records(
+    campaign_name: str | None = None,
+    platform: str | None = None,
+    relevance: str | None = None,
+    start_date: str | None = None,
+    end_date: str | None = None,
+    limit: int = 200,
+) -> dict[str, Any]:
+    config = _prepared_config()
+    platforms = [platform] if platform and platform != "all" else None
+    records = load_analysis_records(
+        config.db_path,
+        date_start=start_date,
+        date_end=end_date,
+        platforms=platforms,
+        campaign_name=campaign_name or None,
+        limit=limit,
+    )
+    if relevance and relevance != "all":
+        records = [r for r in records if r.get("relevance_label") == relevance]
+    return {"records": records}
 
 
 @app.get("/fact-candidates")
@@ -342,3 +384,36 @@ def resolve_event_dates(payload: FullWorkflowRequest) -> dict[str, Any]:
             "candidate_count": len(result.candidate_facts),
         },
     }
+
+
+@app.get("/", include_in_schema=False)
+def frontend_index():
+    index_file = _frontend_index_file()
+    if not index_file.exists():
+        return {
+            "status": "frontend_build_missing",
+            "message": "Frontend build not found. Run `npm run build` in `starrail_radar/frontend` first.",
+            "api_docs_hint": "Use /overview, /records, /events and /facts for API access.",
+        }
+    return FileResponse(index_file)
+
+
+@app.get("/{full_path:path}", include_in_schema=False)
+def frontend_spa(full_path: str):
+    dist_dir = _frontend_dist_dir()
+    index_file = _frontend_index_file()
+    if not index_file.exists():
+        return {
+            "status": "frontend_build_missing",
+            "message": "Frontend build not found. Run `npm run build` in `starrail_radar/frontend` first.",
+        }
+
+    candidate = (dist_dir / full_path).resolve()
+    try:
+        candidate.relative_to(dist_dir.resolve())
+    except ValueError:
+        return FileResponse(index_file)
+
+    if candidate.exists() and candidate.is_file():
+        return FileResponse(candidate)
+    return FileResponse(index_file)

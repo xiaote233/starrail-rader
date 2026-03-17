@@ -9,7 +9,7 @@
 3. 文本清洗
 4. 规则版情绪识别、议题识别、风险识别
 5. 日报 Markdown 生成
-6. Streamlit 看板入口
+6. React 主看板入口
 7. DeepSeek LLM 日报生成入口
 8. 自然语言舆情分析助手
 9. B站关键词真实评论采集
@@ -17,6 +17,7 @@
 11. FastAPI 服务入口
 12. 自然语言自动规划并执行完整工作流
 13. 事件日期候选事实与确认事实入库
+14. Streamlit 看板保留为旧版原型入口
 
 ## 快速开始
 
@@ -26,13 +27,53 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python -m starrail_radar.scripts.run_demo_pipeline
-streamlit run starrail_radar/dashboard.py
+python app.py --host 127.0.0.1 --port 8000
 ```
 
 执行完后会生成：
 
 1. `data/starrail_radar.db`
 2. `outputs/reports/*.md`
+
+然后直接打开：
+
+`http://127.0.0.1:8000/`
+
+## 主展示入口
+
+当前默认展示入口已经切换为：
+
+`FastAPI + React`
+
+推荐启动方式：
+
+```powershell
+.\scripts\start_dashboard.ps1
+```
+
+这个脚本会：
+
+1. 检查前端依赖
+2. 自动构建 `frontend/`
+3. 启动统一 Web 服务
+4. 在 `http://127.0.0.1:8000/` 提供 React 主看板
+
+如果你想单独开发 React 前端：
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+开发态地址：
+
+`http://127.0.0.1:5173/`
+
+说明：
+
+1. `starrail_radar/frontend/` 是当前主前端代码
+2. `starrail_radar/dashboard.py` 仍保留为 Streamlit 原型页面，便于回看早期版本或做快速调试
 
 ## 配置 DeepSeek
 
@@ -54,7 +95,7 @@ python -m starrail_radar.scripts.generate_llm_report
 python -m starrail_radar.scripts.run_analysis_assistant "请分析当前数据库中关于火花宣传节点的舆情变化，输出热点议题和风险点"
 ```
 
-也可以在看板的 `AI Assistant` 页签中直接输入需求。
+也可以直接在 React 主看板底部的“分析工作台”中输入需求。
 
 ## 真实数据采集
 
@@ -106,6 +147,12 @@ python -m starrail_radar.scripts.run_api --host 127.0.0.1 --port 8000
 
 ```powershell
 .\scripts\start_api.ps1
+```
+
+如果你希望直接打开完整前端界面，而不只是 API：
+
+```powershell
+.\scripts\start_dashboard.ps1
 ```
 
 常用接口：
