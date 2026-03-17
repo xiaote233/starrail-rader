@@ -1,0 +1,175 @@
+{
+  "canonical_name": "火花",
+  "aliases": [
+    "火花角色"
+  ],
+  "game": "崩坏：星穹铁道",
+  "company": "米哈游",
+  "description": "《崩坏：星穹铁道》角色舆情案例目标实体。这里严格按项目需求使用“火花”而不是“花火”。",
+  "keyword_core": [
+    "火花",
+    "火花 星穹铁道",
+    "崩坏星穹铁道 火花"
+  ],
+  "campaign_name": "firefly_campaign",
+  "event_nodes": [
+    {
+      "event_key": "visual_reveal",
+      "title": "火花立绘公布",
+      "event_date": "",
+      "keyword_suffixes": [
+        "立绘",
+        "角色立绘"
+      ],
+      "query_templates": [
+        "火花 立绘 星穹铁道",
+        "火花 角色立绘 星穹铁道",
+        "崩坏星穹铁道 火花",
+        "走近星穹 火花 星穹铁道"
+      ],
+      "collection": {
+        "max_pages": 2,
+        "max_videos": 3,
+        "comments_per_video": 16,
+        "max_reply_pages": 1
+      },
+      "tags": "official,visual"
+    },
+    {
+      "event_key": "skill_v1",
+      "title": "火花技能设计V1",
+      "event_date": "",
+      "keyword_suffixes": [
+        "技能",
+        "v1",
+        "改动"
+      ],
+      "query_templates": [
+        "火花 技能 v1 星穹铁道",
+        "火花 技能改动 星穹铁道",
+        "火花 强度 星穹铁道",
+        "火花 配队 星穹铁道"
+      ],
+      "collection": {
+        "max_pages": 1,
+        "max_videos": 2,
+        "comments_per_video": 12,
+        "max_reply_pages": 1
+      },
+      "tags": "design,skill"
+    },
+    {
+      "event_key": "skill_v2",
+      "title": "火花技能设计V2",
+      "event_date": "",
+      "keyword_suffixes": [
+        "技能",
+        "v2",
+        "改动"
+      ],
+      "query_templates": [
+        "火花 技能 v2 星穹铁道",
+        "火花 技能改动 星穹铁道",
+        "火花 强度 星穹铁道",
+        "火花 配队 星穹铁道"
+      ],
+      "collection": {
+        "max_pages": 1,
+        "max_videos": 2,
+        "comments_per_video": 12,
+        "max_reply_pages": 1
+      },
+      "tags": "design,skill"
+    },
+    {
+      "event_key": "skill_v3",
+      "title": "火花技能设计V3",
+      "event_date": "",
+      "keyword_suffixes": [
+        "技能",
+        "v3",
+        "改动"
+      ],
+      "query_templates": [
+        "火花 技能 v3 星穹铁道",
+        "火花 技能改动 星穹铁道",
+        "火花 强度 星穹铁道",
+        "火花 配队 星穹铁道"
+      ],
+      "collection": {
+        "max_pages": 1,
+        "max_videos": 2,
+        "comments_per_video": 12,
+        "max_reply_pages": 1
+      },
+      "tags": "design,skill"
+    },
+    {
+      "event_key": "version_pv",
+      "title": "4.0大版本PV发布",
+      "event_date": "",
+      "keyword_suffixes": [
+        "4.0 pv",
+        "大版本 pv",
+        "前瞻"
+      ],
+      "query_templates": [
+        "火花 4.0 pv 星穹铁道",
+        "火花 大版本 pv 星穹铁道",
+        "火花 前瞻 星穹铁道",
+        "火花 版本PV 星穹铁道"
+      ],
+      "collection": {
+        "max_pages": 2,
+        "max_videos": 3,
+        "comments_per_video": 16,
+        "max_reply_pages": 1
+      },
+      "tags": "official,version_pv"
+    },
+    {
+      "event_key": "character_pv",
+      "title": "火花PV发布",
+      "event_date": "",
+      "keyword_suffixes": [
+        "pv",
+        "角色 pv"
+      ],
+      "query_templates": [
+        "火花 pv 星穹铁道",
+        "火花 角色 pv 星穹铁道",
+        "火花 痴人说梦 星穹铁道",
+        "火花 PV 痴人说梦"
+      ],
+      "collection": {
+        "max_pages": 2,
+        "max_videos": 3,
+        "comments_per_video": 18,
+        "max_reply_pages": 1
+      },
+      "tags": "official,character_pv"
+    },
+    {
+      "event_key": "launch",
+      "title": "火花正式上线",
+      "event_date": "",
+      "keyword_suffixes": [
+        "上线",
+        "实装"
+      ],
+      "query_templates": [
+        "火花 上线 星穹铁道",
+        "火花 实装 星穹铁道",
+        "火花 抽取建议 星穹铁道",
+        "火花 值不值得抽 星穹铁道"
+      ],
+      "collection": {
+        "max_pages": 2,
+        "max_videos": 3,
+        "comments_per_video": 16,
+        "max_reply_pages": 1
+      },
+      "tags": "launch,official"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "project_name": "Starrail Radar",
+  "game_name": "崩坏：星穹铁道",
+  "game_aliases": [
+    "星穹铁道",
+    "崩铁"
+  ],
+  "company_name": "米哈游",
+  "company_aliases": [
+    "HoYoverse",
+    "hoyoverse"
+  ],
+  "default_platforms": [
+    "bilibili",
+    "miyoushe"
+  ],
+  "analysis_dimensions": [
+    "campaign_effect",
+    "risk",
+    "topic_shift",
+    "sentiment",
+    "community_reception"
+  ]
+}

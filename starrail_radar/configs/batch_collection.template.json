@@ -1,0 +1,42 @@
+{
+  "campaign_name": "sample_campaign",
+  "reset_db": true,
+  "events": [
+    {
+      "event_key": "visual_reveal",
+      "title": "角色立绘公布",
+      "event_date": "2026-03-01",
+      "notes": "Replace this with your actual campaign event.",
+      "tags": "official,visual"
+    },
+    {
+      "event_key": "pv_launch",
+      "title": "角色PV发布",
+      "event_date": "2026-03-10",
+      "notes": "Replace this with your actual campaign event.",
+      "tags": "official,pv"
+    }
+  ],
+  "tasks": [
+    {
+      "platform": "bilibili",
+      "keyword": "角色名 星穹铁道",
+      "campaign_name": "sample_campaign",
+      "event_key": "visual_reveal",
+      "max_pages": 1,
+      "max_videos": 2,
+      "comments_per_video": 10,
+      "max_reply_pages": 1
+    },
+    {
+      "platform": "bilibili",
+      "keyword": "角色名 pv 星穹铁道",
+      "campaign_name": "sample_campaign",
+      "event_key": "pv_launch",
+      "max_pages": 1,
+      "max_videos": 2,
+      "comments_per_video": 10,
+      "max_reply_pages": 1
+    }
+  ]
+}

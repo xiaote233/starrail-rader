@@ -1,0 +1,13 @@
+platform,post_id,comment_id,author_name,publish_time,content,like_count,reply_count,url,crawl_time
+miyoushe,p001,c001,trail_user_01,2026-03-09T10:15:00,这次剧情演出真的很顶 丹恒这段我直接看哭了,125,16,https://example.com/post/1,2026-03-16T21:00:00
+miyoushe,p001,c002,trail_user_02,2026-03-09T11:03:00,活动流程太坐牢了 又臭又长 奖励还一般,96,21,https://example.com/post/2,2026-03-16T21:00:00
+bilibili,p010,c003,trail_user_03,2026-03-09T12:20:00,新角色立绘和配音都很不错 但是强度感觉一般,203,34,https://example.com/post/3,2026-03-16T21:00:00
+bilibili,p010,c004,trail_user_04,2026-03-09T13:40:00,这卡池定价和专武绑定感太强了 抽起来压力很大,154,42,https://example.com/post/4,2026-03-16T21:00:00
+miyoushe,p002,c005,trail_user_05,2026-03-10T09:10:00,前瞻直播信息量很足 福利也比我预期高,88,9,https://example.com/post/5,2026-03-16T21:00:00
+miyoushe,p002,c006,trail_user_06,2026-03-10T15:55:00,手机端又卡又掉帧 这个优化必须尽快修,173,28,https://example.com/post/6,2026-03-16T21:00:00
+bilibili,p011,c007,trail_user_07,2026-03-10T18:22:00,这次活动文本太多了 打起来很拖沓 不想再刷第二遍,67,12,https://example.com/post/7,2026-03-16T21:00:00
+bilibili,p011,c008,trail_user_08,2026-03-11T09:40:00,角色机制很有意思 配队空间也不错 我觉得未来可期,115,18,https://example.com/post/8,2026-03-16T21:00:00
+miyoushe,p003,c009,trail_user_09,2026-03-11T12:05:00,bug有点多 任务还卡死了 这体验真的糟糕,132,31,https://example.com/post/9,2026-03-16T21:00:00
+bilibili,p012,c010,trail_user_10,2026-03-11T14:30:00,音乐和美术一如既往稳定 这部分还是很能打,76,6,https://example.com/post/10,2026-03-16T21:00:00
+miyoushe,p004,c011,trail_user_11,2026-03-11T19:20:00,官方这次公告解释得太慢了 玩家节奏都起来了,146,26,https://example.com/post/11,2026-03-16T21:00:00
+bilibili,p013,c012,trail_user_12,2026-03-11T21:00:00,如果后续补偿到位 我觉得这波情绪还能拉回来,59,8,https://example.com/post/12,2026-03-16T21:00:00

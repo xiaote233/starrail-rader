@@ -1,0 +1,42 @@
+{
+  "campaign_name": "firefly_campaign",
+  "reset_db": true,
+  "events": [
+    {
+      "event_key": "visual_reveal",
+      "title": "??????",
+      "event_date": "2026-03-01",
+      "notes": "test",
+      "tags": "official,visual"
+    },
+    {
+      "event_key": "pv_launch",
+      "title": "??PV??",
+      "event_date": "2026-03-10",
+      "notes": "test",
+      "tags": "official,pv"
+    }
+  ],
+  "tasks": [
+    {
+      "platform": "bilibili",
+      "keyword": "?? ????",
+      "campaign_name": "firefly_campaign",
+      "event_key": "visual_reveal",
+      "max_pages": 1,
+      "max_videos": 1,
+      "comments_per_video": 4,
+      "max_reply_pages": 1
+    },
+    {
+      "platform": "bilibili",
+      "keyword": "?? pv ????",
+      "campaign_name": "firefly_campaign",
+      "event_key": "pv_launch",
+      "max_pages": 1,
+      "max_videos": 1,
+      "comments_per_video": 4,
+      "max_reply_pages": 1
+    }
+  ]
+}

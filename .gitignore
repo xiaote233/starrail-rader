@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+**/__pycache__/
+**/*.pyc
+starrail_radar/.env
+starrail_radar/.venv/
+starrail_radar/data/*.db
+starrail_radar/outputs/reports/*.md
+starrail_radar/configs/generated/*.json
